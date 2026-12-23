@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.16)
+project(chess_bot LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+add_library(chessLib src/Helpers.cpp src/Board.cpp)
+
+target_include_directories(chessLib PUBLIC include)
+target_compile_options(chessLib PRIVATE -Wall -Wextra -Wpedantic)
+
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    target_compile_options(chessLib PUBLIC -fsanitize=address,undefined)
+    target_link_options(chessLib PUBLIC -fsanitize=address,undefined)
+endif()
+
+add_executable(board_test tests/board_test.cpp)
+target_link_libraries(board_test PRIVATE chessLib)
