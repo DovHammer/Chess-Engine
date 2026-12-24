@@ -2,7 +2,8 @@
 #include "Helpers.hpp"
 #include "Board.hpp"
 
-inline constexpr std::string_view cyan = "\033[1;96m";
+inline constexpr std::string_view blue  = "\033[1;96m";
+inline constexpr std::string_view yellow = "\033[1;93m";
 inline constexpr std::string_view plain_ink = "\033[0m";
 
 
@@ -45,16 +46,16 @@ void print_Board(const Board& board)
             U64 square = 1ULL << RF;
             
             //Styling logic
-            if ((board.colors[Black] & square) != 0 ) ink_color = cyan;
-            else ink_color = "";
+            if ((board.colors[Black] & square) != 0 ) ink_color = blue;
+            else ink_color = yellow;
 
 
-            if ((board.pieces[King] & square) != 0) std::cout  <<ink_color << "K " << plain_ink;
-            else if ((board.pieces[Queen] & square) != 0) std::cout << ink_color << "Q " << plain_ink;
-            else if ((board.pieces[Rooks] & square) != 0) std::cout << ink_color << "R " << plain_ink ;
-            else if ((board.pieces[Bishops] & square) != 0) std::cout <<  ink_color << "B " << plain_ink;
-            else if ((board.pieces[Knights] & square) != 0) std::cout << ink_color << "N " << plain_ink;
-            else if ((board.pieces[Pawns] & square) != 0) std::cout << ink_color << "P " << plain_ink;
+            if ((board.pieces[K] & square) != 0) std::cout  <<ink_color << "K " << plain_ink;
+            else if ((board.pieces[Q] & square) != 0) std::cout << ink_color << "Q " << plain_ink;
+            else if ((board.pieces[R] & square) != 0) std::cout << ink_color << "R " << plain_ink ;
+            else if ((board.pieces[B] & square) != 0) std::cout <<  ink_color << "B " << plain_ink;
+            else if ((board.pieces[N] & square) != 0) std::cout << ink_color << "N " << plain_ink;
+            else if ((board.pieces[P] & square) != 0) std::cout << ink_color << "P " << plain_ink;
             else std::cout << 0 << " ";
         }
         std::cout << "\n";

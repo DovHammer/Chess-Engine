@@ -7,7 +7,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_library(chessLib src/Helpers.cpp src/Board.cpp)
+add_library(chessLib
+    src/Helpers.cpp
+    src/Board.cpp
+    src/Move.cpp
+)
 
 target_include_directories(chessLib PUBLIC include)
 target_compile_options(chessLib PRIVATE -Wall -Wextra -Wpedantic)
@@ -19,3 +23,6 @@ endif()
 
 add_executable(board_test tests/board_test.cpp)
 target_link_libraries(board_test PRIVATE chessLib)
+
+add_executable(move_test tests/move_test.cpp)
+target_link_libraries(move_test PRIVATE chessLib)
