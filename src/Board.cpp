@@ -121,7 +121,7 @@ Board load_fen(std::string_view fen)
     return board;
 }
 
-std::string to_fen(Board board)
+std::string to_fen(const Board& board)
 {
     std::string out;
     int empty_space = 0;
@@ -180,4 +180,13 @@ std::string to_fen(Board board)
     
     return out;
         
+}
+
+U8 piece_at_square(const Board& board, int square){
+    assert(square>=0 and square<64);
+    //Check each piece
+    for (U8 i = K; i<pieceCount; ++i){
+        if ((board.pieces[i] & (1ULL<<square) ) != 0) return i;
+    }
+    return No_Piece;
 }

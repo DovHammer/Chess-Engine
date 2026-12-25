@@ -11,6 +11,7 @@ add_library(chessLib
     src/Helpers.cpp
     src/Board.cpp
     src/Move.cpp
+    src/Attacks.cpp
 )
 
 target_include_directories(chessLib PUBLIC include)
@@ -26,3 +27,6 @@ target_link_libraries(board_test PRIVATE chessLib)
 
 add_executable(move_test tests/move_test.cpp)
 target_link_libraries(move_test PRIVATE chessLib)
+
+add_executable(attack_test tests/attack_test.cpp)
+target_link_libraries(attack_test PRIVATE chessLib)

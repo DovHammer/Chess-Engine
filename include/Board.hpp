@@ -1,32 +1,12 @@
 #pragma once
+
 #include <cstdint>
 #include <array>
 #include <string>
 #include <cassert>
 #include <string_view>
-using U64 = std::uint64_t;
+#include "Types.hpp"
 
-enum Pieces{
-    K,
-    Q,
-    R,
-    B,
-    N,
-    P, 
-    pieceCount     
-};
-
-
-enum Colors{
-    White,
-    Black,
-    colorCount
-};
-
-
-
-
-//Convert Position as text to Position as Bitboard
 U64 text_to_hex(std::string_view position);
 
 struct Board{
@@ -63,6 +43,10 @@ struct Board{
         full_move_number = 1;
     }
 };
-
+//Convert Position as text to Position as Bitboard
+U64 text_to_hex(std::string_view position);
+//Convert between FEN and Board object
 Board load_fen(std::string_view fen); 
-std::string to_fen(Board board);
+std::string to_fen(const Board& board);
+//Checks if a piece is at a square
+U8 piece_at_square(const Board& board, int square);
