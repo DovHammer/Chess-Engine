@@ -24,5 +24,6 @@ Board contains two functions used to convert between FEN strings and Board objec
  Board contains one function which outputs which piece is on a given square of a given board.
  ### Move Files
 Move contains two structs. One struct (Move) contains the important data of a move in its fields. Those are, where the move was from and where it goes to; which piece was moved; if a piece was captured or promoted; if the move was an en_passant or a castle. The fields are stored in unsigned 8 bit integers, except the final two which are bools. The data types were chosen for conveniance later on. The other struct (MoveList) contains an array of moves, and a count of the number of moves that can be made. It also has a function which pushes a move onto the array. 
+Move has a function that makes a move on a baord. That is, it takes in a board and outputs a bourd with the fields updated due to the consequences of the move (e.g. capturing a piece changes the location of the pieces). The board is copied instead of mutated becuase we will require to go back and forth between board positions. 
 ### Attack Files
 The attack files contain a struct AttackTable which holds the possible squares a given piece can attack on a given square. It also has a function which calculates these attacks. 
