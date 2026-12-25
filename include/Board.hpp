@@ -17,7 +17,7 @@ struct Board{
     Colors side_to_move = White;  
 
     //Rule States
-    std::uint8_t castle_rights = 0b1111; //first two bits white k/q next to black k/q
+    std::uint8_t castle_rights = 0b1111; //bits are on in order of qkQK
     int en_passant = -1; //Marks target square. -1 for none. 
     int half_move_clock = 0; 
 

@@ -5,6 +5,7 @@
 #include <cstddef>
 
 #include "Types.hpp"
+#include "Board.hpp"
 
 struct Move{
     //Basic Data
@@ -16,11 +17,11 @@ struct Move{
     U8 captured_piece = No_Piece;
     U8 promotion = No_Piece;
     bool is_en_passant = false;
-    bool is_castle = false;
+    bool castle = false;
 
 };
 
-//A list of different moves in a game
+//A list of different moves that can be made
 struct MoveList{
     std::array<Move,256> moves{};
     std::size_t count = 0;
@@ -30,3 +31,5 @@ struct MoveList{
         moves[count++] = m;
     }
 };
+
+Board make_move(const Board& board, const Move& move);
