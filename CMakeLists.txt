@@ -13,6 +13,7 @@ add_library(chessLib
     src/Move.cpp
     src/Attacks.cpp
     src/MoveGen.cpp
+    src/simple_eval.cpp
     src/main.cpp
 )
 
@@ -35,3 +36,6 @@ target_link_libraries(attack_test PRIVATE chessLib)
 
 add_executable(perft_test tests/perft_test.cpp)
 target_link_libraries(perft_test PRIVATE chessLib)
+
+add_executable(eval_test tests/eval_test.cpp)
+target_link_libraries(eval_test PRIVATE chessLib)
