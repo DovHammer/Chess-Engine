@@ -27,3 +27,9 @@ Move contains two structs. One struct (Move) contains the important data of a mo
 Move has a function that makes a move on a baord. That is, it takes in a board and outputs a bourd with the fields updated due to the consequences of the move (e.g. capturing a piece changes the location of the pieces). The board is copied instead of mutated becuase we will require to go back and forth between board positions. 
 ### Attack Files
 The attack files contain a struct AttackTable which holds the possible squares a given piece can attack on a given square. It also has a function which calculates these attacks. 
+
+## Move Generation
+Next we generate legal moves, so we can know what to search over. 
+The legal moves will be made in two steps to reduce bugs and ease the coding proccess.
+First, generate moves based on how each piece moves, ignoring if this violates the rules of chess.
+Then, eliminate all moves that violate the rules.

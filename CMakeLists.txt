@@ -12,6 +12,8 @@ add_library(chessLib
     src/Board.cpp
     src/Move.cpp
     src/Attacks.cpp
+    src/MoveGen.cpp
+    src/main.cpp
 )
 
 target_include_directories(chessLib PUBLIC include)

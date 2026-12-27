@@ -18,7 +18,7 @@ void print_bitboard(U64 board)
 {
     std::cout << "   a b c d e f g h\n";
     for (int r = 7; r>=0; --r){
-        std::cout << "R" << r + 1 << " ";
+        std::cout << r + 1 << "    ";
 
         for(int f = 0; f<8; ++f){
             int RF = r*8 +f;
