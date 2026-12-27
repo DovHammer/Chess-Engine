@@ -32,3 +32,6 @@ target_link_libraries(move_test PRIVATE chessLib)
 
 add_executable(attack_test tests/attack_test.cpp)
 target_link_libraries(attack_test PRIVATE chessLib)
+
+add_executable(perft_test tests/perft_test.cpp)
+target_link_libraries(perft_test PRIVATE chessLib)
