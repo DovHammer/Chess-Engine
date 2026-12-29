@@ -18,8 +18,14 @@ struct Move{
     U8 promotion = No_Piece;
     bool is_en_passant = false;
     bool castle = false;
-
 };
+
+inline int move_value(const Move& m){
+        int out = m.captured_piece == No_Piece ? 0 : 10 * piece_values[m.captured_piece] - piece_values[m.moved_piece];
+        if (m.moved_piece == K and m.captured_piece != No_Piece) out += 20000;
+        if (m.promotion == Q) out += 1000; 
+        return out;
+}
 
 //A list of different moves that can be made
 struct MoveList{

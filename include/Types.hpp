@@ -7,6 +7,9 @@
 using U64 = std::uint64_t;
 using U8 = std::uint8_t;
 
+constexpr int INF = 50000;
+constexpr int MATE = 30000;
+
 enum Pieces{
     K,
     Q,
