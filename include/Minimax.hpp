@@ -9,4 +9,4 @@
 int mini_max(const Board& board, int depth, int plies, const AttackTable& attack_table, int alpha, int beta);
 Move find_best_move(const Board& board, int depth, const AttackTable& table);
 int q_search(const Board& board,int alpha, int beta, const AttackTable& attack_table);
-void victom_attacker_sort(const MoveList& moves);
+void victim_attacker_sort(MoveList& moves);

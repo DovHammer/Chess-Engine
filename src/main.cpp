@@ -1,3 +1,7 @@
 #include "Attacks.hpp"
+#include "UCI.hpp"
 
-const AttackTable attacks = init_attacks();
+int main(){
+    const AttackTable attacks = init_attacks();
+    uci_loop(attacks);
+}

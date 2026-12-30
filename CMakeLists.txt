@@ -15,6 +15,7 @@ add_library(chessLib
     src/MoveGen.cpp
     src/simple_eval.cpp
     src/Minimax.cpp
+    src/UCI.cpp
     src/main.cpp
 )
 
@@ -43,3 +44,6 @@ target_link_libraries(eval_test PRIVATE chessLib)
 
 add_executable(minimax_test tests/minimax_test.cpp)
 target_link_libraries(minimax_test PRIVATE chessLib)
+
+add_executable(main src/main.cpp)
+target_link_libraries(main PRIVATE chessLib)
