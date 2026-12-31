@@ -6,11 +6,12 @@ The project uses CMake and unit tests.
 
 
 ## Verification and Benchmarks
-1. **UCI Compliance:** Passed 39/39 fastchess UCI compliance checks. 
-2. **Perft verification and speed:** Matches across 19 tests. 26,244,005 nodes searched in 1.963 s.
-3. **Self-Play:** Depth 4 vs Depth 3, resulting in 4W/0L/8D. +120.41 Elo +- 75.26 gain over depth 3.
-4. **Anchor Match:** Depth 4 vs Stockfish depth 1. 5W/5L/2D. 
-5. **CMake:** All targets built cleanly.
+1. **Elo Estimation:** 500 matches against Stockfish 1750 on depth 5. 203W/226L/71D. Estimated Elo of 1734 +- 26.26.  
+2. **UCI Compliance:** Passed 39/39 fastchess UCI compliance checks. 
+3. **Perft verification and speed:** Matches across 19 tests. 26,244,005 nodes searched in 1.963 s.
+4. **Self-Play:** Depth 4 vs Depth 3, resulting in 4W/0L/8D. +120.41 Elo +- 75.26 gain over depth 3.
+5. **Anchor Match:** Depth 4 vs Stockfish depth 1. 5W/5L/2D. 
+6. **CMake:** All targets built cleanly.
 
 ## Architecture and Design 
 **Piece Position and Board:** Six piece type bitboards and two color bitboards. Bitboards were used for performance and ease of access. To avoid bugs, a mailbox was not used. The board was represented by a board struct, holding the eight bitboards as well as metadata. 
