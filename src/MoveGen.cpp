@@ -19,6 +19,8 @@
  * passing **through** squares, not just on opening up king attacks.
 */
 
+
+//Helper function
 U64 get_move_board(Pieces piece, int square, Colors color, const AttackTable& attack_table, U64 piece_occ){
     if(piece == P){
         return attack_table.pawn_attacks[color][square];

@@ -1,35 +1,62 @@
-# Chess Bot Project
+# Bitboard Chess Engine
+A UCI chess engine built from scratch in C++20. Uses eight bitboards, one for each piece type and one for each of the two colors; Alpha-Beta search with Quiescence and MVV-LVA move ordering; and CMake verification. Board evaluation is done heuristically, using material counts and Piece-Square tables. A UCI loop is used to make the engine playable with GUIs like Pychess and testable. 
+The project uses CMake and unit tests. 
+![The engine in PyChess](docs/pychess.png)
 
-## Overview
 
-The chess bot will be made up of the following peices:
+## Verification and Benchmarks
+1. **UCI Compliance:** Passed 39/39 fastchess UCI compliance checks. 
+2. **Perft verification and speed:** Matches across 19 tests. 26,244,005 nodes searched in 1.963 s.
+3. **Self-Play:** Depth 4 vs Depth 3, resulting in 4W/0L/8D. +120.41 Elo +- 75.26 gain over depth 3.
+4. **Anchor Match:** Depth 4 vs Stockfish depth 1. 5W/5L/2D. 
+5. **CMake:** All targets built cleanly.
 
-1) Board Representation
-2) Search
-3) Evaluation
-4) UCI and Time Management
-5) Testing
+## Architecture and Design 
+**Piece Position and Board:** Six piece type bitboards and two color bitboards. Bitboards were used for performance and ease of access. To avoid bugs, a mailbox was not used. The board was represented by a board struct, holding the eight bitboards as well as metadata. 
 
-### Board Representation
-The board will be represented by a BitBoard, which allows for many bitwise operations on the chess board. The basic idea is to represent a chess board by 64 bits (one for each square). For each piece, we can encode the postitions as a one on the represented square. The square a1 is represented by the first bit in the bitboard. For example, the starting position of white pawns is a row of 1's in the second to last byte (not the second!) while for black it is a row of pawns in the second byte. The positions of all the pawns can be found by applying an or to the black and white pawns. 
-This project uses a 6 peice-type and 2 color bitboards representation. That is, 6 bit boards for the 6 types of pieces (regardless of color) and 2 bit boards for the white and black colors. Bitwise operations are used to locate specific pieces (e.g. white pawns's bit board is pawn & white).
-An additional array with the locations of each piece on the board will be used to improve lookup times (REMEMBER TO TEST FOR CONSISTENCY!!!!)
-Perft will be used for testing. 
+**Moves and Attacks:** Moves are represented by a move struct, holding the data implicit in a move. Moves are executed on a board through copy-make. This is used to avoid unmake bugs. The possible attacks for non-sliding moves are precalculated for performance. Since slider attacks are board dependent, they are calculated for each board. Magic bitboards were not used.
 
-## Files
+**Legal Move Generation:** A movelist is generated in a two stage process. First, all pseudo-legal moves are generated. Then, moves that open up a check on the king are removed. This allows for checking of edge cases without greatly increasing the complexity of the code. 
 
-### Board Files
-Contains a struct for board. There are two array fields, one for the bitboards of each piece, one for the bitboards of each color. A helper function text to hex is also defined, which is used for the board set up method, which inititializes the starting posistion fo a chessboard. There is a Color field (color and piece being enumerated) for the color of the side who's turn it is to move. There are game logic fields as well: A castling rights field, an en passant field (which holds the square that will be jumped to on en passant), and a half move clock field (keeps track of how many half move there were for the fifty move rule). Data types were chosen for preformance and readability. 
-Board contains two functions used to convert between FEN strings and Board objects. A FEN string is a way of representing a chess board in a string. The ranks are described starting from rank 8 and going to rank 1. each rank is seperated with a '/'. Each Piece is identified by an uppercase letter ('N' for knight, the rest are first letters). White peices are upper case, black lower case. Empty squares are denoted by a number (the number of empty squares). Following a space, active color is denoted w/b castling is denoted case and side, en passant square is given algebraic notation or -, half move clock and full move number are denoted as well. e.g. after 1.e4: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1".
- Board contains one function which outputs which piece is on a given square of a given board.
- ### Move Files
-Move contains two structs. One struct (Move) contains the important data of a move in its fields. Those are, where the move was from and where it goes to; which piece was moved; if a piece was captured or promoted; if the move was an en_passant or a castle. The fields are stored in unsigned 8 bit integers, except the final two which are bools. The data types were chosen for conveniance later on. The other struct (MoveList) contains an array of moves, and a count of the number of moves that can be made. It also has a function which pushes a move onto the array. 
-Move has a function that makes a move on a baord. That is, it takes in a board and outputs a bourd with the fields updated due to the consequences of the move (e.g. capturing a piece changes the location of the pieces). The board is copied instead of mutated becuase we will require to go back and forth between board positions. 
-### Attack Files
-The attack files contain a struct AttackTable which holds the possible squares a given piece can attack on a given square. It also has a function which calculates these attacks. 
+**Search:** The Negamax search algorithm is used as chess is a zero sum game. Alpha-Beta pruning, Quiescence search, MVV-LVA move ordering, and mate-distance scoring is used to enhance the search.
 
-## Move Generation
-Next we generate legal moves, so we can know what to search over. 
-The legal moves will be made in two steps to reduce bugs and ease the coding proccess.
-First, generate moves based on how each piece moves, ignoring if this violates the rules of chess.
-Then, eliminate all moves that violate the rules.
+## Project Layout
+Types.hpp - Type aliases, piece values, piece-square tables, and enums.
+
+Board.hpp / .cpp - Board struct and setup method. Functions to turn a text position into a hex 
+position (text_to_hex), FEN strings into Board structs (load_fen), Board structs into FEN strings (to_fen), and to identify a piece on a square on a given board (piece_at_square).
+
+Attacks.hpp / .cpp - An attack table struct. Functions to precalculate the attack table for non sliding moves (init_attacks()), calculate sliding moves (get_rook/bishop/queen_attacks), and to determine if a square is attacked (is_square_attacked).
+
+Move.hpp / .cpp - Move and MoveList structs, push move method in MoveList. Functions for 
+MVV-LVA scoring (move_value) and to output a board with a move made (make_move).
+
+MoveGen.hpp / .cpp - Functions to calculate all pseudo-legal moves (calc_moves) and to generate the legal ones (generate_legal_moves). 
+
+simple_eval.hpp / .cpp - A function to evaluate a board based on material and Piece-Squares (mini_eval).
+
+Minimax.hpp / .cpp - Functions to perform the recursive minimax search and output a score (mini_max), to perform the search and output the best move (find_best_move), and to search for quiet moves once a search is complete (q_search).
+
+UCI.hpp / .cpp - Functions to run the UCI loop (uci_loop). One to parse "move" input (parse_move), one to parse "position" input (parse_position), one to parse go command (parse_go).
+
+ Helpers.hpp / .cpp - Functions to visualize the board and bitboards. 
+
+ main.cpp - Initializes attack tables and runs the UCI loop.
+
+ tests/ - Unit, property and perft tests. 
+ 
+## Build, Run, and Test
+```bash
+cmake -B build-release -DCMAKE_BUILD_TYPE=Release
+cmake --build build-release -j
+ctest --test-dir build-release --output-on-failure
+
+# Launch UCI engine
+./build-release/main
+```
+
+## Future Improvements
+1. Time management and time based depth.
+2. Zobrist hashing to avoid three-fold repetition and a transposition table.
+3. Magic bitboards and mailbox arrays.
+4. Neural Network board evaluation.

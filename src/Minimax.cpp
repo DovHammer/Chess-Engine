@@ -46,6 +46,7 @@ int q_search(const Board& board,int alpha, int beta, const AttackTable& attack_t
     return best_val;
 }
 
+//helper function
 void victim_attacker_sort(MoveList& moves){
     std::sort(moves.moves.begin(), moves.moves.begin() + moves.count, [](const Move &a, const Move &b){
         return move_value(a) > move_value(b);

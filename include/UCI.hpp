@@ -6,7 +6,7 @@
 #include <sstream>
 
 
-std::string move_to_uci(const Move& m);
+
 void parse_position(std::istringstream& iss, Board& board, const AttackTable& table);
 Move parse_move(const std::string& move_string);
 std::string move_to_uci(const Move& m);

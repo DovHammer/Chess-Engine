@@ -7,7 +7,6 @@
 #include <string_view>
 #include "Types.hpp"
 
-U64 text_to_hex(std::string_view position);
 
 struct Board{
     //Pieces and Colors arrays
