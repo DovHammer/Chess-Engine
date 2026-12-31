@@ -87,14 +87,16 @@ void parse_position(std::istringstream& iss, Board& board, const AttackTable& ta
 void parse_go(std::istringstream& iss, const Board& board, const AttackTable& table){
     std::string token;
     Move move = {};
-    int depth = 4;
+    int depth = 5;
     while (iss >> token){
         if (token == "depth"){
             iss >> depth;
         }
     }
     move = find_best_move(board, depth, table);
-    std::cout << "bestmove " << move_to_uci(move) << '\n' << std::flush;
+    std::string best_uci = move_to_uci(move);
+    std::cout << "info depth " << depth << " score cp 0 pv " << best_uci << '\n';
+    std::cout << "bestmove " <<  best_uci << '\n' << std::flush;
 }
 
 void uci_loop(const AttackTable& table){

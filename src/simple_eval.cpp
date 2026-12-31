@@ -6,7 +6,7 @@
 
 /* The basic mechanism for evaluation will be material. We use centipawn metric (100 centipawn = 1 pawn).
  * The tables are from https://chessprogramming.org/Simplified_Evaluation_Function.
- * Piece-Square tales are also used. These incetivize ceartin placement of pieces (center is better than rim).
+ * Piece-Square tables are also used. These incetivize ceartin placement of pieces (center is better than rim).
 */
 
 
