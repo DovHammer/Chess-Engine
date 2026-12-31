@@ -1,6 +1,7 @@
 # Bitboard Chess Engine
 A UCI chess engine built from scratch in C++20. Uses eight bitboards, one for each piece type and one for each of the two colors; Alpha-Beta search with Quiescence and MVV-LVA move ordering; and CMake verification. Board evaluation is done heuristically, using material counts and Piece-Square tables. A UCI loop is used to make the engine playable with GUIs like Pychess and testable. 
 The project uses CMake and unit tests. 
+
 ![The engine in PyChess](docs/pychess.png)
 
 
