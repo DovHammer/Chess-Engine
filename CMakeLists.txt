@@ -42,7 +42,7 @@ add_test(NAME attack_test COMMAND attack_test)
 
 add_executable(perft_test tests/perft_test.cpp)
 target_link_libraries(perft_test PRIVATE chessLib)
-# add_test(NAME perft_test COMMAND perft_test)
+add_test(NAME perft_test COMMAND perft_test)
 
 add_executable(eval_test tests/eval_test.cpp)
 target_link_libraries(eval_test PRIVATE chessLib)
