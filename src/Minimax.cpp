@@ -13,7 +13,7 @@
 
 //Searches captures only to ensure the search does not stop too early and miss a response
 //The q search goes through evry capture chain until there are only quiet moves
-int q_search(const Board& board,int alpha, int beta, const AttackTable& attack_table){
+int q_search(const Board& board,int alpha, int beta, MoveList& captures, const AttackTable& attack_table){
     int static_eval = mini_eval(board);
 
     //Stand Pat
@@ -25,12 +25,12 @@ int q_search(const Board& board,int alpha, int beta, const AttackTable& attack_t
         alpha = best_val;
     } 
 
-    MoveList captures = generate_legal_moves(board,attack_table);
     victim_attacker_sort(captures);
     for (std::size_t i = 0; i<captures.count; ++i){
         if(captures.moves[i].captured_piece != No_Piece or captures.moves[i].promotion == Q){
             Board new_board = make_move(board, captures.moves[i]);
-            int score = -q_search(new_board, -beta,-alpha,attack_table);
+            MoveList next_captures = generate_legal_moves(new_board, attack_table);
+            int score = -q_search(new_board, -beta,-alpha, next_captures, attack_table);
 
             if(score>=beta){
                 return score;
@@ -55,10 +55,6 @@ void victim_attacker_sort(MoveList& moves){
 
 //Alpha - garunteed score of the player (lower bound) Beta - Best score the player can get (assuming equal opponent)
 int mini_max(const Board& board, int depth, int plies, const AttackTable& attack_table, int alpha, int beta){
-    //Base Case
-    if (depth == 0){
-        return q_search(board,alpha,beta,attack_table);
-    }
 
     //Checkmate/Stalemate
     if(board.half_move_clock >= 100){
@@ -78,10 +74,17 @@ int mini_max(const Board& board, int depth, int plies, const AttackTable& attack
         return 0; //stalemate
     }
 
+    //Base Case
+    if (depth == 0){
+        return q_search(board,alpha,beta,moves_list,attack_table);
+    }
+
+
     victim_attacker_sort(moves_list); //Sorts list in first guess for best move order
 
     for (std::size_t i = 0; i<moves_list.count; ++i){
         Board next_board = make_move(board,moves_list.moves[i]);
+        
         int score = -mini_max(next_board,depth -1, plies+1, attack_table, -beta,-alpha);
 
         //If opponents responce is worse for him than our upper bound he will not do it

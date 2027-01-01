@@ -27,4 +27,27 @@ int main(){
     Board q_board = load_fen(q_test);
     Move q_move = find_best_move(q_board, 1, attack_table);
     std::cout << "Q_test: " << static_cast<int>(q_move.to) << std::endl;
+
+    //Check for mate at depth zero
+    std::string_view mate = "7k/6Q1/5K2/8/8/8/8/8 b - - 0 1";
+    std::string_view stale = "7k/5K2/6Q1/8/8/8/8/8 b - - 0 1";
+
+    Board mb = load_fen(mate);
+    Board sb = load_fen(stale);
+
+    int mb1 = mini_max(mb, 0,0,attack_table,-INF,INF);
+    if (mb1 != -MATE) {
+        std::cout << "mate at depth zero overlooked" << std::endl;
+        return 1;
+    }
+    int sb1 = mini_max(sb,0,0,attack_table,-INF,INF);
+    if (sb1 != 0){
+        std::cout << "stalemate at dpeth zero misevluated" << std::endl;
+        return 1;
+    }
+
+
+
+
+
 }
