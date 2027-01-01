@@ -62,8 +62,7 @@ int main()
                 return 1;
             }
 
-            // Pawns move in opposite directions, so compare White-to-Black
-            // by reversing the square pair.
+            // Pawns move in opposite directions, so compare White-to-Black by reversing the square pair.
             const bool white_i_attacks_j =
                 (attack_table.pawn_attacks[White][square_i] & square_j_bit) != 0;
             const bool black_j_attacks_i =

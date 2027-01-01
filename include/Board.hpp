@@ -7,6 +7,8 @@
 #include <string_view>
 #include "Types.hpp"
 
+//Convert Position as text to Position as Bitboard
+U64 text_to_hex(std::string_view position);
 
 struct Board{
     //Pieces and Colors arrays
@@ -42,8 +44,7 @@ struct Board{
         full_move_number = 1;
     }
 };
-//Convert Position as text to Position as Bitboard
-U64 text_to_hex(std::string_view position);
+
 //Convert between FEN and Board object
 Board load_fen(std::string_view fen); 
 std::string to_fen(const Board& board);

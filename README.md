@@ -51,7 +51,6 @@ UCI.hpp / .cpp - Functions to run the UCI loop (uci_loop). One to parse "move" i
 ```bash
 cmake -B build-release -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release -j
-ctest --test-dir build-release --output-on-failure
 
 # Launch UCI engine
 ./build-release/main
